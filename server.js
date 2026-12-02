@@ -10,7 +10,7 @@ const ADMIN_TOKEN = 'Sf-L-A-VA-kuba-ni-1488';
 
 const DISCORD_CLIENT_ID = '1576631330475745330';
 const DISCORD_CLIENT_SECRET = 'nBWyGFw_gbL16by75DpCrL4uS44nKWfX';
-const DISCORD_REDIRECT_URI = 'https://selo-king-production.up.railway.app.up.railway.app/auth/discord/callback';
+const DISCORD_REDIRECT_URI = 'https://selo-king-production/auth/discord/callback.up.railway.app.up.railway.app/auth/discord/callback';
 
 const oauth = createOAuth({
   discord: {
