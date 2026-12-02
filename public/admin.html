@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ — SELO KING</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: radial-gradient(circle at 50% -10%, #1a1208 0%, #08080a 45%);
+    color: #e6e6ec; font-family: 'Inter', sans-serif;
+    padding: 40px 20px; min-height: 100vh; margin: 0;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    color: #ff7a18; margin-bottom: 24px;
+  }
+  input, button {
+    padding: 12px; border-radius: 8px;
+    font-family: inherit; font-size: 14px;
+    box-sizing: border-box;
+  }
+  input {
+    width: 100%; border: 1px solid #2a2a34;
+    background: #0e0e12; color: #fff;
+    margin-bottom: 12px;
+  }
+  button {
+    background: #ff7a18; border: none;
+    font-weight: 800; cursor: pointer;
+    color: #0a0a0a; transition: opacity .2s;
+  }
+  button:hover { opacity: 0.85; }
+  .block {
+    background: #16161c; border: 1px solid #2a2a34;
+    border-radius: 12px; padding: 20px;
+    margin-bottom: 16px;
+  }
+  .bar {
+    height: 6px; background: #0a0a0a;
+    border-radius: 3px; overflow: hidden; margin-top: 3px;
+  }
+  .bar > div {
+    height: 100%;
+    background: linear-gradient(90deg, #ff7a18, #ffb066);
+    transition: width .5s;
+  }
+  .row {
+    display: flex; justify-content: space-between;
+    font-size: 14px; margin-bottom: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="login-view">
+  <h1>🔐 Вход для админа</h1>
+  <input id="pass" type="password" placeholder="Пароль">
+  <button onclick="login()" style="width:100%;">ВОЙТИ</button>
+  <p id="err" style="color:#ff4d4d; margin-top:10px; display:none;">Неверный пароль</p>
+</div>
+
+<div class="wrap" id="admin-view" style="display:none;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+    <h1 style="margin:0;">Результаты</h1>
+    <div>
+      <button onclick="loadResults()" style="margin-right:8px;">Обновить</button>
+      <button onclick="resetVotes()" style="background:#ff4d4d; color:#fff;">Сбросить</button>
+    </div>
+  </div>
+  <div id="results"></div>
+</div>
+
+<script>
+const TITLES = {
+  'grid-king': 'SELO KING',
+  'grid-cs': 'CS года',
+  'grid-dota': 'Dota года',
+  'grid-multigaming': 'Мультигейминг года',
+  'grid-football': 'Футболист года',
+  'grid-projects': 'Проект года',
+  'grid-separatist': 'Сепаратист года',
+  'grid-zavoz': 'Завоз года',
+  'grid-mem': 'Человек-МЕМ года',
+  'grid-photo': 'Самые упоротые фото года'
+};
+
+let token = sessionStorage.getItem('admin_token');
+
+async function login() {
+  const password = document.getElementById('pass').value;
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      token = data.token;
+      sessionStorage.setItem('admin_token', token);
+      showAdmin();
+    } else {
+      document.getElementById('err').style.display = 'block';
+    }
+  } catch {
+    document.getElementById('err').textContent = 'Ошибка соединения с сервером';
+    document.getElementById('err').style.display = 'block';
+  }
+}
+
+function showAdmin() {
+  document.getElementById('login-view').style.display = 'none';
+  document.getElementById('admin-view').style.display = 'block';
+  loadResults();
+}
+
+async function loadResults() {
+  const res = await fetch('/api/results', { headers: { 'x-admin-token': token } });
+  if (!res.ok) {
+    sessionStorage.removeItem('admin_token');
+    location.reload();
+    return;
+  }
+  const votes = await res.json();
+  const el = document.getElementById('results');
+  el.innerHTML = '';
+
+  Object.keys(TITLES).forEach(catId => {
+    // votes[catId] теперь имеет структуру: { "Ник": { "id1": "Имя1", "id2": "Имя2" } }
+    const catData = votes[catId] || {};
+    
+    // Сортируем по количеству голосов (длине объекта с никами)
+    const entries = Object.entries(catData).sort((a, b) => {
+      const countA = Object.keys(a[1]).length;
+      const countB = Object.keys(b[1]).length;
+      return countB - countA;
+    });
+
+    const total = entries.reduce((s, [, voters]) => s + Object.keys(voters).length, 0);
+    
+    const div = document.createElement('div');
+    div.className = 'block';
+
+    let html = `<h3 style="color:#ff7a18; margin:0 0 12px 0; font-size:16px;">${TITLES[catId]} <span style="color:#666; font-size:12px;">(${total} голосов)</span></h3>`;
+
+    if (!entries.length) {
+      html += '<p style="color:#666; font-size:13px;">Пока нет голосов</p>';
+    } else {
+      entries.forEach(([name, voters], i) => {
+        const count = Object.keys(voters).length;
+        const pct = total ? Math.round(count / total * 100) : 0;
+        const medal = ['🥇', '🥈', '🥉'][i] || '';
+        
+        // Получаем список имен проголосовавших
+        const voterNames = Object.values(voters).join(', ');
+
+        html += `
+          <div style="margin-bottom:14px;">
+            <div class="row">
+              <span>${medal} <strong>${name}</strong></span>
+              <span style="color:#ff7a18; font-weight:700;">${count} (${pct}%)</span>
+            </div>
+            <div class="bar"><div style="width:${pct}%"></div></div>
+            <!-- Вот здесь выводим ники тех, кто голосовал -->
+            <div style="font-size:11px; color:#888; margin-top:6px; font-style:italic;">
+              За него голосовали: ${voterNames}
+            </div>
+          </div>`;
+      });
+    }
+    div.innerHTML = html;
+    el.appendChild(div);
+  });
+}
+
+async function resetVotes() {
+  if (!confirm('Точно удалить ВСЕ голоса? Это действие нельзя отменить.')) return;
+  await fetch('/api/results/reset', {
+    method: 'POST',
+    headers: { 'x-admin-token': token }
+  });
+  loadResults();
+}
+
+document.getElementById('pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') login();
+});
+
+if (token) showAdmin();
+</script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SELO KING — премия года</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080a;
+    --card: #16161c;
+    --border: #2a2a34;
+    --accent: #ff7a18;
+    --accent-soft: rgba(255,122,24,0.15);
+    --text: #e6e6ec;
+    --muted: #8a8a99;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+    /* ФОН: Черный градиент + Картинка */
+    background-image: linear-gradient(rgba(8, 8, 10, 0.85), rgba(8, 8, 10, 0.95)), url('bg-logo.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 40px;
+    background: rgba(8,8,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800; font-size: 22px;
+    letter-spacing: 3px; color: #fff;
+  }
+  .logo span { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    margin-left: 20px; font-size: 13px; font-weight: 600;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--accent); }
+  .hero {
+    text-align: center; padding: 100px 20px 70px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    top: -150px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,122,24,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-crown {
+    font-size: 60px;
+    filter: drop-shadow(0 0 25px rgba(255,122,24,0.6));
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-label {
+    display: inline-block; margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 8vw, 96px);
+    font-weight: 800; letter-spacing: 4px;
+    margin: 10px 0;
+    background: linear-gradient(180deg, #fff 0%, #b8b8c4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    max-width: 600px; margin: 16px auto 0;
+    color: var(--muted); font-size: 17px;
+  }
+  .hero-cta {
+    display: inline-block; margin-top: 32px;
+    padding: 14px 40px; background: var(--accent);
+    color: #0a0a0a; font-weight: 800; text-decoration: none;
+    border-radius: 8px; letter-spacing: 1px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255,122,24,0.4);
+  }
+  section { max-width: 1100px; margin: 0 auto; padding: 70px 24px; }
+  .section-head { text-align: center; margin-bottom: 44px; }
+  .section-head .tag {
+    font-size: 12px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800; margin-top: 8px;
+  }
+  .section-head p {
+    color: var(--muted); margin-top: 10px;
+    max-width: 560px; margin-left: auto; margin-right: auto;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: linear-gradient(160deg, var(--card), #0e0e12);
+    border: 1px solid var(--border);
+    border-radius: 14px; 
+    padding: 22px 18px;
+    text-align: center; 
+    position: relative; 
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card::before {
+    content: ''; position: absolute;
+    top: -60%; left: -60%;
+    width: 220%; height: 220%;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 55%);
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .card:hover::before { opacity: 1; }
+  .avatar {
+    width: 80px; 
+    height: 80px; 
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-weight: 800; 
+    font-size: 24px; 
+    color: #0a0a0a;
+    background: linear-gradient(135deg, var(--accent), #ffb066);
+    box-shadow: 0 6px 20px rgba(255,122,24,0.25);
+    overflow: hidden; 
+    position: relative;
+    flex-shrink: 0; /* Чтобы кружок не сплющивался */
+  }
+  
+  .avatar img {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;
+  }
+  .card .nick {
+    font-weight: 700; font-size: 15px;
+    color: #fff; word-break: break-word;
+  }
+  .card .sub {
+    font-size: 12px; color: var(--muted);
+    margin-top: 4px; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .vote-btn {
+    margin-top: 14px; padding: 8px 18px;
+    border: 1px solid var(--border); border-radius: 6px;
+    background: transparent; color: var(--muted);
+    font-family: inherit; font-weight: 600; font-size: 12px;
+    letter-spacing: 1px; cursor: pointer;
+    transition: all .2s;
+  }
+  .vote-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .vote-btn.voted {
+    background: var(--accent); color: #0a0a0a;
+    border-color: var(--accent);
+  }
+  .king-feature {
+    background: linear-gradient(145deg, #1c1408, #0d0d10);
+    border: 1px solid var(--accent);
+    border-radius: 18px; padding: 48px 32px;
+    text-align: center; max-width: 560px;
+    margin: 0 auto 50px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 0 60px rgba(255,122,24,0.12);
+  }
+  .king-feature::before {
+    content: ''; position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,122,24,0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .king-feature .crown { font-size: 44px; margin-bottom: 6px; }
+  .king-feature .label {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  .king-feature .big-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 800;
+    color: #fff; margin: 6px 0 4px;
+  }
+  .king-feature .desc { color: var(--muted); font-size: 14px; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 24px; text-align: center;
+    color: var(--muted); font-size: 13px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--accent); color: #0a0a0a;
+    padding: 12px 28px; border-radius: 8px;
+    font-weight: 700; font-size: 14px;
+    opacity: 0; transition: all .3s;
+    pointer-events: none; z-index: 200;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  @media (max-width: 600px) {
+    header { padding: 14px 18px; }
+    nav a { margin-left: 12px; font-size: 11px; }
+    .hero { padding: 70px 18px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+<!-- Блок авторизации -->
+<div id="auth-block" style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+  <a href="/auth/discord" id="login-btn" style="background: #5865F2; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; display: none;">Войти через Discord</a>
+  <div id="user-profile" style="display: none; background: #16161c; padding: 10px; border-radius: 5px; border: 1px solid #ff7a18; color: white;">
+    <img id="user-avatar" src="" style="width: 30px; height: 30px; border-radius: 50%; vertical-align: middle; margin-right: 10px;">
+    <span id="user-name"></span>
+    <a href="/auth/logout" style="color: #ff7a18; margin-left: 10px; text-decoration: none;">Выйти</a>
+  </div>
+</div>
+
+<script>
+  // Проверяем, вошел ли пользователь
+  fetch('/api/me')
+    .then(res => res.json())
+    .then(data => {
+      if (data.loggedIn) {
+        document.getElementById('login-btn').style.display = 'none';
+        document.getElementById('user-profile').style.display = 'block';
+        document.getElementById('user-name').textContent = data.user.name;
+        // Аватарка Discord (если есть)
+        if (data.user.avatar) {
+          document.getElementById('user-avatar').src = `https://cdn.discordapp.com/avatars/${data.user.id}/${data.user.avatar}.png`;
+        } else {
+          document.getElementById('user-avatar').style.display = 'none';
+        }
+      } else {
+        document.getElementById('login-btn').style.display = 'inline-block';
+        document.getElementById('user-profile').style.display = 'none';
+      }
+    });
+</script>
+  <div class="logo">SELO <span>KING</span></div>
+  <nav>
+    <a href="#king">KING</a>
+    <a href="#cs">CS</a>
+    <a href="#dota">Dota</a>
+    <a href="#multigaming">Мульти</a>
+    <a href="#football">Футбол</a>
+    <a href="#projects">Проекты</a>
+    <a href="#separatist">Сепаратист</a>
+    <a href="#zavoz">Завоз</a>
+    <a href="#mem">МЕМ</a>
+    <a href="#photo">ФОТО</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-crown">👑</div>
+  <span class="hero-label">Премия года</span>
+  <h1>SELO KING</h1>
+  <p>Главный титул села. Здесь решается, кто заберёт корону в этом году — голосуй за своих.</p>
+  <a href="#king" class="hero-cta">СМОТРЕТЬ НОМИНАНТОВ</a>
+</div>
+
+<section id="king">
+  <div class="section-head">
+    <div class="tag">Главная номинация</div>
+    <h2>SELO KING</h2>
+    <p>Тот, кто заберёт титул короля села. Один голос — одна корона.</p>
+  </div>
+  <div class="king-feature">
+    <div class="crown">🏆</div>
+    <div class="label">Титул года</div>
+    <div class="big-name">SELO KING 2026</div>
+    <div class="desc">Победитель определится голосованием зрителей</div>
+  </div>
+  <div class="grid" id="grid-king"></div>
+</section>
+
+<section id="cs">
+  <div class="section-head">
+    <div class="tag">Киберспорт</div>
+    <h2>CS года</h2>
+    <p>Лучший игрок в Counter-Strike по мнению села.</p>
+  </div>
+  <div class="grid" id="grid-cs"></div>
+</section>
+
+<section id="dota">
+  <div class="section-head">
+    <div class="tag">Киберспорт</div>
+    <h2>Dota года</h2>
+    <p>Тот, кто тащит катки в Dota 2.</p>
+  </div>
+  <div class="grid" id="grid-dota"></div>
+</section>
+
+<section id="multigaming">
+  <div class="section-head">
+    <div class="tag">Киберспорт</div>
+    <h2>Мультигейминг года</h2>
+    <p>Универсалы, которые тащат в любой игре.</p>
+  </div>
+  <div class="grid" id="grid-multigaming"></div>
+</section>
+
+<section id="football">
+  <div class="section-head">
+    <div class="tag">Спорт</div>
+    <h2>Футболист года</h2>
+    <p>Лучший игрок на поле по версии села.</p>
+  </div>
+  <div class="grid" id="grid-football"></div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <div class="tag">Достижения</div>
+    <h2>Проект года</h2>
+    <p>Самые громкие инициативы и движухи села.</p>
+  </div>
+  <div class="grid" id="grid-projects"></div>
+</section>
+
+<section id="separatist">
+  <div class="section-head">
+    <div class="tag">Особая номинация</div>
+    <h2>Сепаратист года</h2>
+    <p>Тот, кто пошёл против системы и ушёл в отрыв.</p>
+  </div>
+  <div class="grid" id="grid-separatist"></div>
+</section>
+
+<section id="zavoz">
+  <div class="section-head">
+    <div class="tag">Легендарное</div>
+    <h2>Завоз года</h2>
+    <p>Самые эпичные события и поступки года.</p>
+  </div>
+  <div class="grid" id="grid-zavoz"></div>
+</section>
+
+<section id="mem">
+  <div class="section-head">
+    <div class="tag">Народная номинация</div>
+    <h2>Человек-МЕМ года</h2>
+    <p>Тот, кто подарил селу больше всего мемов и кринжа.</p>
+  </div>
+  <div class="grid" id="grid-mem"></div>
+</section>
+
+<section id="photo">
+  <div class="section-head">
+    <div class="tag">Народная номинация</div>
+    <h2>Самые упоротые фото года</h2>
+    <p>Кадры, которые нельзя развидеть. Голосуй за самый лютый.</p>
+  </div>
+  <div class="grid" id="grid-photo"></div>
+</section>
+
+<footer>
+  <p>SELO KING — фан-премия. Голосование не является официальным.</p>
+  <p style="margin-top:8px;">Сделано с 👑 в 2026</p>
+</footer>
+
+<div class="toast" id="toast">Голос учтён! 👑</div>
+
+<script>
+  // --- ОБЫЧНЫЕ КАРТИНКИ (для всех номинаций) ---
+  const nomineeImages = {
+    'ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ': 'img1.jpg',
+    '2ask_82offc': 'img2.jpg',
+    'Путь на вайбик 2026': 'img3.jpg',
+    'shlepsk 22': 'img4.jpg',
+    'HeCepbe3Hblu_LLlkoJlbHuk': 'img5.jpg',
+    'Манифест аватарок Милована': 'img6.jpg',
+    'Кружок от Михаила Витте': 'img7.jpg',
+    'Бан Кирилла в CS': 'img8.jpg',
+    'Уничтожение телевизора на вайбике': 'img9.jpg',
+    'Фиди Миди': 'img10.jpg',
+    'Восхождение на пик «Милованого»': 'img11.jpg',
+    'broken moon chill #GBC': 'img12.jpg',
+    'Переозвучка Мемов': 'img13.jpg',
+    'RysFG': 'img14.jpg'
+  };
+
+    // --- ОСОБЫЕ КАРТИНКИ ДЛЯ НОМИНАЦИИ "УПОРОТЫЕ ФОТО" ---
+  const photoCategoryImages = {
+    '2ask_82offc': 'img15.jpg',
+    'broken moon chill #GBC': 'img16.jpg',
+    'ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ': 'img17.jpg',
+    'RysFG': 'img18.jpg' 
+  };
+
+  const categories = {
+    'grid-king': {
+      subtitle: 'SELO KING',
+      nominees: [
+        'RysFG', 'shlepsk 22', 'Artus Evstero',
+        'ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ',
+        'broken moon chill #GBC',
+        'barekello13', '2ask_82offc', 'Madragore',
+        'HeCepbe3Hblu_LLlkoJlbHuk'
+      ]
+    },
+    'grid-cs': {
+      subtitle: 'CS года',
+      nominees: ['Artus Evstero', 'broken moon chill #GBC', '2ask_82offc', 'Madragore']
+    },
+    'grid-dota': {
+      subtitle: 'Dota года',
+      nominees: ['broken moon chill #GBC', '2ask_82offc', 'barekello13', 'shlepsk 22']
+    },
+    'grid-multigaming': {
+      subtitle: 'Мультигейминг',
+      nominees: ['shlepsk 22', 'RysFG', 'barekello13', '2ask_82offc']
+    },
+    'grid-football': {
+      subtitle: 'Футболист года',
+      nominees: ['shlepsk 22', 'RysFG', '2ask_82offc', 'ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ', 'HeCepbe3Hblu_LLlkoJlbHuk']
+    },
+    'grid-projects': {
+      subtitle: 'Проект года',
+      nominees: [
+        'Чемпионат по Футболу «Лето 2026»',
+        'Турнир по CS 2',
+        'Восхождение на пик «Милованого»',
+        'Путь на вайбик 2026'
+      ]
+    },
+    'grid-separatist': {
+      subtitle: 'Сепаратист года',
+      nominees: ['ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ', 'RysFG', 'shlepsk 22']
+    },
+    'grid-zavoz': {
+      subtitle: 'Завоз года',
+      nominees: [
+        'Восхождение на пик «Милованого»',
+        'Уничтожение телевизора на вайбике',
+        'Бан Кирилла в CS',
+        'Три Берёзки',
+        'Фиди Миди',
+        'Песенки от ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ',
+        'Манифест аватарок Милована',
+        'Переозвучка Мемов',
+        'Кружок от Михаила Витте'
+      ]
+    },
+    'grid-mem': {
+      subtitle: 'Человек-МЕМ года',
+      nominees: ['shlepsk 22', 'RysFG', 'Artus Evstero', 'ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ']
+    },
+    'grid-photo': {
+      subtitle: 'Упоротое фото',
+      nominees: [
+        'RysFG',
+        'ⲕᛉⳝⲁⲏⲥьⲕⲓύ ⲙ8ⲗ8ⲇⲉⳡ',
+        '2ask_82offc',
+        'shlepsk 22',
+        'broken moon chill #GBC'
+      ]
+    }
+  };
+
+  function getInitial(name) {
+    const clean = name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '');
+    return (clean[0] || '?').toUpperCase();
+  }
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  function renderCategory(gridId, data) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+
+    data.nominees.forEach(name => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      
+      let imageSrc = nomineeImages[name];
+      if (gridId === 'grid-photo' && photoCategoryImages[name]) {
+        imageSrc = photoCategoryImages[name];
+      }
+      
+      if (imageSrc) {
+        const img = document.createElement('img');
+        img.src = imageSrc;
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = getInitial(name);
+      }
+
+      const nick = document.createElement('div');
+      nick.className = 'nick';
+      nick.textContent = name;
+
+      const sub = document.createElement('div');
+      sub.className = 'sub';
+      sub.textContent = data.subtitle;
+
+      const btn = document.createElement('button');
+      btn.className = 'vote-btn';
+      btn.textContent = 'ГОЛОСОВАТЬ';
+
+      btn.addEventListener('click', async () => {
+        try {
+          const res = await fetch('/api/vote', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ category: gridId, nominee: name })
+          });
+          
+          const data = await res.json();
+
+          if (res.status === 401) {
+            showToast('Сначала войдите через Discord!');
+            return;
+          }
+          if (res.status === 400 && data.error === 'already_voted') {
+            showToast('Вы уже голосовали в этой номинации!');
+            return;
+          }
+          if (!res.ok) throw new Error('fail');
+
+          btn.classList.add('voted');
+          btn.textContent = '✓ ВЫБРАНО';
+          showToast('Голос за «' + name + '» учтён! 👑');
+          
+        } catch {
+          showToast('Ошибка сети, попробуйте ещё раз');
+        }
+      });
+
+      card.appendChild(avatar);
+      card.appendChild(nick);
+      card.appendChild(sub);
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+
+  Object.keys(categories).forEach(id => renderCategory(id, categories[id]));
+</script>
+</body>
+</html>
